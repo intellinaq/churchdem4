@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  align?: "left" | "center";
+  class?: string;
+}
+
+const { eyebrow, heading, align = "left", class: className = "" } = Astro.props;
+---
+
+<div class={`section-heading section-heading--${align} ${className}`}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{heading}</h2>
+  <slot />
+</div>
+
+<style>
+  .section-heading {
+    max-width: 640px;
+    margin-bottom: var(--space-5);
+  }
+
+  .section-heading--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+</style>

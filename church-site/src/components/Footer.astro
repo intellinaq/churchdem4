@@ -1,0 +1,243 @@
+---
+const columns = [
+  {
+    title: "Church",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Leadership", href: "/about#leadership" },
+      { label: "What We Believe", href: "/about#beliefs" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { label: "Events", href: "/events" },
+      { label: "Groups", href: "/groups" },
+      { label: "Ministries", href: "/ministries" },
+      { label: "Serve", href: "/ministries#serve" },
+    ],
+  },
+  {
+    title: "Watch",
+    links: [
+      { label: "Latest Message", href: "/watch" },
+      { label: "Sermon Archive", href: "/watch" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { label: "Prayer", href: "/prayer" },
+      { label: "Care", href: "/care" },
+      { label: "Counseling", href: "/care#counseling" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand__mark" aria-hidden="true">✚</span>
+      <div>
+        <p class="footer-brand__name">[Church Name]</p>
+        <p class="footer-brand__tagline">[Church Tagline]</p>
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      {columns.map((col) => (
+        <div class="footer-col">
+          <h3>{col.title}</h3>
+          <ul>
+            {col.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-give">
+      <h3>Give</h3>
+      <a href="/give" class="footer-give__cta">Give Online</a>
+    </div>
+  </div>
+
+  <div class="container footer-meta">
+    <div class="footer-meta__info">
+      <p>[Street Address], [City, State ZIP]</p>
+      <p>Sundays · 9:00 AM &amp; 11:00 AM</p>
+    </div>
+
+    <div class="footer-meta__social" aria-label="Social media">
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="YouTube">YouTube</a>
+    </div>
+  </div>
+
+  <div class="container footer-legal">
+    <p>&copy; {new Date().getFullYear()} [Church Name]. All rights reserved.</p>
+    <div class="footer-legal__links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+  }
+
+  .footer-top {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-brand__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  .footer-brand__name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: #fff;
+    margin: 0;
+  }
+
+  .footer-brand__tagline {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-secondary);
+    opacity: 0.8;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .footer-col h3 {
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+  }
+
+  .footer-col a,
+  .footer-meta__social a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+
+  .footer-col a:hover,
+  .footer-meta__social a:hover,
+  .footer-legal__links a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-give h3 {
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-give__cta {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    padding: 0.75em 1.5em;
+    border-radius: 999px;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--text-sm);
+  }
+
+  .footer-meta__info p {
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .footer-meta__social {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--text-xs);
+    opacity: 0.7;
+  }
+
+  .footer-legal__links {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .footer-legal__links a {
+    text-decoration: none;
+    color: var(--color-secondary);
+  }
+
+  @media (min-width: 700px) {
+    .footer-top {
+      grid-template-columns: 1.1fr 2fr 0.8fr;
+    }
+    .footer-columns {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .footer-meta,
+    .footer-legal {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

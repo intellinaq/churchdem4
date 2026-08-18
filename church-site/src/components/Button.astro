@@ -1,0 +1,81 @@
+---
+// Reusable call-to-action button.
+// Usage: <Button href="/visit" variant="primary">Plan Your Visit</Button>
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", class: className = "" } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={href}
+  class={`btn btn--${variant} btn--${size} ${className}`}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn--md {
+    font-size: var(--text-sm);
+    padding: 0.85em 1.6em;
+  }
+
+  .btn--lg {
+    font-size: var(--text-base);
+    padding: 1em 2em;
+  }
+
+  .btn--primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn--primary:hover {
+    background: var(--color-accent-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn--secondary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .btn--secondary:hover {
+    background: var(--color-primary-light);
+    transform: translateY(-1px);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+  .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover {
+      transform: none;
+    }
+  }
+</style>

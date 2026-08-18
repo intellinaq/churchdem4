@@ -1,0 +1,424 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import EventCard from "../components/EventCard.astro";
+import MinistryCard from "../components/MinistryCard.astro";
+import { nextSteps } from "../data/nextSteps";
+import { ministries } from "../data/ministries";
+import { events } from "../data/events";
+import { stories } from "../data/stories";
+---
+
+<Layout
+  title="[Church Name]"
+  description="[Church Tagline] — join us Sundays at 9:00 AM and 11:00 AM."
+>
+  <!-- 12.1 HERO -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow hero__eyebrow">You're welcome here</p>
+      <h1>Welcome Home</h1>
+      <p class="hero__sub">Discover faith, find community, and live with purpose.</p>
+      <div class="hero__actions">
+        <Button href="/visit" variant="primary" size="lg">Plan Your Visit</Button>
+        <Button href="/watch" variant="ghost" size="lg">Watch Online</Button>
+      </div>
+    </div>
+    <p class="placeholder-note hero__placeholder">Placeholder hero image/video — replace with real photography</p>
+  </section>
+
+  <!-- 12.2 SERVICE TIMES -->
+  <section class="section section--tight service-times">
+    <div class="container service-times__inner">
+      <div>
+        <p class="eyebrow">Join us this Sunday</p>
+        <h2>9:00 AM &amp; 11:00 AM</h2>
+        <p class="service-times__address">[Street Address], [City, State ZIP]</p>
+      </div>
+      <div class="service-times__actions">
+        <Button href="/visit" variant="primary">Plan Your Visit</Button>
+        <Button href="/visit#location" variant="ghost">Get Directions</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.3 NEXT STEPS -->
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHeading eyebrow="Take a step" heading="What's Your Next Step?" align="center" />
+      <div class="next-steps-grid">
+        {nextSteps.map((step) => (
+          <a class="next-step-card" href={step.href}>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.4 LATEST MESSAGE -->
+  <section class="section">
+    <div class="container latest-message">
+      <div class="latest-message__thumb" aria-hidden="true">
+        <span class="placeholder-note">Placeholder sermon thumbnail</span>
+      </div>
+      <div class="latest-message__body">
+        <p class="eyebrow">Latest message</p>
+        <h2>Rooted: Finding Steady Ground</h2>
+        <p class="latest-message__meta">Pastor [Name] &middot; [Series Name] &middot; [Date]</p>
+        <p>A short description of the message goes here — what it's about and why it matters this week.</p>
+        <Button href="/watch" variant="primary">Watch Latest Message</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.5 FIND COMMUNITY -->
+  <section class="section section--ink community">
+    <div class="container community__inner">
+      <p class="eyebrow">Get involved</p>
+      <h2>Life Is Better Together.</h2>
+      <p class="community__copy">Find a community where you can build meaningful relationships and grow in faith.</p>
+      <div class="hero__actions">
+        <Button href="/groups" variant="primary">Find a Group</Button>
+        <Button href="/groups#start" variant="ghost">Start a Group</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.6 MINISTRIES -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Ministries" heading="Something for Every Age and Stage" />
+      <div class="ministries-grid">
+        {ministries.map((ministry) => <MinistryCard ministry={ministry} />)}
+      </div>
+      <div class="section-cta">
+        <Button href="/ministries" variant="secondary">Explore All Ministries</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.7 UPCOMING EVENTS -->
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHeading eyebrow="What's happening" heading="Upcoming Events" />
+      <div class="events-grid">
+        {events.map((event) => <EventCard event={event} />)}
+      </div>
+      <div class="section-cta">
+        <Button href="/events" variant="secondary">View All Events</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.8 STORIES -->
+  <section class="section stories">
+    <div class="container">
+      <SectionHeading eyebrow="Real stories" heading="Changed Lives" align="center" />
+      <div class="stories-grid">
+        {stories.map((story) => (
+          <figure class="story-card">
+            <p class="story-card__category">{story.category}</p>
+            <blockquote>&ldquo;{story.quote}&rdquo;</blockquote>
+            <figcaption>
+              {story.name}
+              <span class="placeholder-note">Placeholder</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12.9 GIVING -->
+  <section class="section section--ink giving">
+    <div class="container giving__inner">
+      <div>
+        <p class="eyebrow">Generosity</p>
+        <h2>Your Generosity Makes a Difference.</h2>
+        <p class="community__copy">Every gift helps our church love our city and reach the world with hope. Giving is simple, secure, and handled by a trusted outside provider.</p>
+      </div>
+      <Button href="/give" variant="primary" size="lg">Give Online</Button>
+    </div>
+  </section>
+
+  <!-- 12.10 NEWSLETTER -->
+  <section class="section section--tight newsletter">
+    <div class="container newsletter__inner">
+      <div>
+        <h2>Stay Connected</h2>
+        <p class="community__copy--dark">Get weekly updates on events, sermons, and church news in your inbox.</p>
+      </div>
+      <form class="newsletter__form" aria-label="Subscribe to the newsletter">
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" required />
+        <Button size="md">Subscribe</Button>
+      </form>
+      <p class="newsletter__privacy">We respect your privacy and will never share your email address.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-primary);
+    color: #fff;
+    padding-block: var(--space-8) var(--space-7);
+    text-align: center;
+  }
+
+  .hero__glow {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 70%;
+    background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    max-width: 760px;
+  }
+
+  .hero__eyebrow {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(2.75rem, 6vw, var(--text-5xl));
+  }
+
+  .hero__sub {
+    font-size: var(--text-lg);
+    color: var(--color-secondary);
+    max-width: 46ch;
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-top: var(--space-4);
+  }
+
+  .hero__placeholder {
+    position: relative;
+    display: block;
+    text-align: center;
+    margin-top: var(--space-3);
+  }
+
+  /* SERVICE TIMES */
+  .service-times__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .service-times__address {
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .service-times__actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  /* NEXT STEPS */
+  .next-steps-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .next-step-card {
+    display: block;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--color-border);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .next-step-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  .next-step-card h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .next-step-card p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  /* LATEST MESSAGE */
+  .latest-message {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .latest-message__thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--color-secondary), #e4d8c4);
+    display: grid;
+    place-items: center;
+  }
+
+  .latest-message__meta {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* COMMUNITY / GIVING (ink sections) */
+  .community__inner {
+    max-width: 620px;
+  }
+
+  .community__copy,
+  .community__copy--dark {
+    font-size: var(--text-lg);
+    color: var(--color-secondary);
+  }
+
+  .giving__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  /* MINISTRIES */
+  .ministries-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .section-cta {
+    margin-top: var(--space-5);
+    display: flex;
+    justify-content: center;
+  }
+
+  /* EVENTS */
+  .events-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  /* STORIES */
+  .stories-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .story-card {
+    margin: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .story-card__category {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
+
+  .story-card blockquote {
+    margin: var(--space-2) 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+
+  .story-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  /* NEWSLETTER */
+  .newsletter__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .newsletter__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .newsletter__form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.85em 1.2em;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    font-family: inherit;
+    font-size: var(--text-sm);
+  }
+
+  .newsletter__privacy {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  @media (min-width: 800px) {
+    .service-times__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .latest-message {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .giving__inner {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .newsletter__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .newsletter__form {
+      flex-wrap: nowrap;
+    }
+  }
+</style>
